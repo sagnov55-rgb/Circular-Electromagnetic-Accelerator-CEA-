@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Electromagnetic Acceleration Simulator — Closed Circular Loop | Closed-Loop EM Acceleration Simulator</title>
+<title>محاكي التسريع الكهرومغناطيسي — حلقة دائرية مغلقة | Closed-Loop EM Acceleration Simulator</title>
 <style>
 :root{
   --bg:#0a0f1a; --bg2:#0d1424; --panel:#111a2c; --panel2:#0e1626; --line:#1e2a40;
@@ -11,6 +11,7 @@
   --cyan:#4cc3fa; --green:#3ddc97; --red:#ff7b72; --amber:#ffc66d;
 }
 *{box-sizing:border-box}
+html,body{margin:0;padding:0}
 body{
   background:radial-gradient(1200px 800px at 70% -10%,#13203a 0%,var(--bg) 55%) fixed,var(--bg);
   color:var(--txt);
@@ -131,7 +132,7 @@ details.info{border:1px solid var(--line);border-radius:10px;background:#0d1526;
 details.info summary{
   cursor:pointer;padding:9px 12px;font-weight:700;font-size:.9em;color:var(--cyan);list-style:none;
 }
-details.info summary::before{content:"▸ ";color:var(--muted)}
+details.info summary::before{content:"◂ ";color:var(--muted)}
 details.info[open] summary::before{content:"▾ "}
 details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
 .const-list{display:flex;flex-direction:column;gap:7px;margin:4px 0 0}
@@ -232,13 +233,13 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
   <div class="brand">
     <div class="logo">⚡</div>
     <div>
-      <h1>Electromagnetic Acceleration Simulator — Closed Circular Loop <span class="en">Closed-Loop Electromagnetic Acceleration Simulator</span></h1>
-      <p>Virtual physics lab: an iron ball released from rest is kept spinning inside a closed vertical loop by the force of 1–6 equally spaced copper coils — a real physics engine (Biot–Savart + iron magnetization with saturation)</p>
+      <h1>محاكي التسريع الكهرومغناطيسي — حلقة دائرية مغلقة <span class="en">Closed-Loop Electromagnetic Acceleration Simulator</span></h1>
+      <p>مختبر فيزياء افتراضي: كرة حديدية تُطلق من السكون وتُبقي على دورانها داخل حلقة عمودية مغلقة بقوة 1–6 ملفات نحاسية متساوية التباعد — محرك فيزيائي حقيقي (Biot–Savart + تمغنط الحديد مع الإشبع)</p>
     </div>
   </div>
   <div class="top-controls">
-    <div id="statusChip" class="chip ready">Ready</div>
-    <label class="speed">Display speed
+    <div id="statusChip" class="chip ready">جاهزة</div>
+    <label class="speed">سرعة العرض
       <select id="selSpeed">
         <option value="0.25">0.25×</option>
         <option value="0.5">0.5×</option>
@@ -254,74 +255,74 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
 
   <!-- ================= Simulation View ================= -->
   <section class="panel view-panel">
-    <div class="panel-head"><h2>Simulation View</h2><span>3D simulation view — drag to rotate • mouse wheel to zoom • right-click to pan</span></div>
+    <div class="panel-head"><h2>Simulation View</h2><span>عرض المحاكاة ثلاثي الأبعاد — اسحب للتدوير • عجلة الفأرة للتقريب • الزر الأيمن للإزاحة</span></div>
     <div class="view-wrap">
       <canvas id="canvas3d"></canvas>
       <div class="toggles">
-        <label><input type="checkbox" id="chkField" checked> Show magnetic field</label>
-        <label><input type="checkbox" id="chkArrows" checked> Velocity and force vectors</label>
+        <label><input type="checkbox" id="chkField" checked> إظهار المجال المغناطيسي</label>
+        <label><input type="checkbox" id="chkArrows" checked> متجهات السرعة والقوة</label>
       </div>
-      <div class="hint3d">Vertical loop — the ball starts from the bottom and rotates counter-clockwise</div>
+      <div class="hint3d">الحلقة العمودية — الكرة تنطلق من القاع وتدور عكس عقارب الساعة</div>
       <div class="legend">
-        <span><b>Vectors:</b></span>
-        <span><span class="dot" style="background:#3ddc97"></span>Instantaneous velocity v⃗</span>
-        <span><span class="dot" style="background:#ffc66d"></span>Magnetic force F⃗ = V·M·∇|B⃗|</span>
-        <span><span class="dot" style="background:#4cc3fa"></span>Field lines around the active coil</span>
+        <span><b>المتجهات:</b></span>
+        <span><span class="dot" style="background:#3ddc97"></span>السرعة اللحظية v⃗</span>
+        <span><span class="dot" style="background:#ffc66d"></span>القوة المغناطيسية F⃗ = V·M·∇|B⃗|</span>
+        <span><span class="dot" style="background:#4cc3fa"></span>خطوط المجال حول الملف النشط</span>
       </div>
     </div>
   </section>
 
   <!-- ================= Control Panel ================= -->
   <section class="panel controls-panel">
-    <div class="panel-head"><h2>Control Panel</h2><span>Control panel for the adjustable variables</span></div>
+    <div class="panel-head"><h2>Control Panel</h2><span>لوحة التحكم بالمتغيرات القابلة للتعديل</span></div>
     <div class="controls-body">
       <div class="run-buttons">
-        <button id="btnStart" class="primary">▶ Start simulation</button>
-        <button id="btnPause" disabled>⏸ Pause</button>
-        <button id="btnResume" disabled>⏵ Resume</button>
-        <button id="btnReset">⟲ Reset</button>
+        <button id="btnStart" class="primary">▶ بدء المحاكاة</button>
+        <button id="btnPause" disabled>⏸ إيقاف مؤقت</button>
+        <button id="btnResume" disabled>⏵ استكمال</button>
+        <button id="btnReset">⟲ إعادة تعيين</button>
       </div>
 
       <div class="ctrl">
-        <label>Number of copper coils <span class="val num" id="valCoils">5</span></label>
+        <label>عدد الملفات النحاسية <span class="val num" id="valCoils">5</span></label>
         <input type="range" id="rngCoils" min="1" max="6" step="1" value="5">
-        <small>Coils are distributed evenly around the entire loop when the number changes: the angular spacing is fixed at 360°/N (the first coil is always at the bottom).</small>
+        <small>ملفات موزعة بالتساوي حول الحلقة كاملةً عند تغيير العدد: التباعد الزاوي ثابت 360°/N (الملف الأول عند القاع دائمًا).</small>
       </div>
 
       <div class="ctrl">
-        <label>Electric current <span class="val num" id="valCurrent">30 A</span></label>
+        <label>شدة التيار الكهربائي <span class="val num" id="valCurrent">30 A</span></label>
         <input type="range" id="rngCurrent" min="1" max="60" step="1" value="30">
         <small id="bFieldNote"></small>
       </div>
 
       <div class="ctrl timing-tools">
         <label class="sensor-toggle"><input type="checkbox" id="chkSensor" checked>
-          Automatic sensor-controlled switching: each coil turns on 0.10 m before the ball reaches its center and turns off 0.008 m after it passes — on every lap</label>
-        <button id="btnAutoTime" class="secondary">⚙ Generate manual timing (for the first lap)</button>
-        <small>In manual mode (no sensor), the fixed on/off windows below are executed literally — edit them or generate them automatically, then rerun the simulation to explore the effect of timing.</small>
+          التشغيل بالحساس تلقائياً: كل ملف يعمل قبل مرور الكرة بمركزه بـ 0.10 m ويُقطع بعدها بـ 0.008 m — في كل لفة</label>
+        <button id="btnAutoTime" class="secondary">⚙ توليد توقيت يدوي (لأول لفة)</button>
+        <small>في الوضع اليدوي (بلا حساس) تُنفَّذ نوافذ التشغيل/الإيقاف الثابتة أدناه حرفيًا — عدّلها أو ولّدها تلقائيًا ثم أعد المحاكاة لاستكشاف أثر التوقيت.</small>
       </div>
 
       <details class="info">
-        <summary>Fixed constants (not adjustable) and their units</summary>
+        <summary>الثوابت الثابتة (غير قابلة للتعديل) ووحداتها</summary>
         <div class="inner">
           <div class="const-list">
-            <div class="row"><span class="k">Iron ball mass m</span><span class="v num">0.264 kg</span></div>
-            <div class="row"><span class="k">Ball radius r<sub>b</sub></span><span class="v num">0.020 m</span></div>
-            <div class="row"><span class="k">Number of turns per coil N</span><span class="v num">400 turns</span></div>
-            <div class="row"><span class="k">Radius of each coil a</span><span class="v num">0.055 m</span></div>
-            <div class="row"><span class="k">Loop radius R</span><span class="v num">0.45 m</span></div>
-            <div class="row"><span class="k">Height of the loop center</span><span class="v num">0.55 m</span></div>
-            <div class="row"><span class="k">Loop circumference 2πR</span><span class="v num">2.827 m</span></div>
-            <div class="row"><span class="k">Spacing between coils (for each N)</span><span class="v num">360°/N</span></div>
-            <div class="row"><span class="k">Ball start before the first coil</span><span class="v num">0.10 m (from rest)</span></div>
-            <div class="row"><span class="k">Gravitational acceleration g</span><span class="v num">9.81 m/s²</span></div>
-            <div class="row"><span class="k">Vacuum permeability μ₀</span><span class="v num">4π×10⁻⁷ T·m/A</span></div>
-            <div class="row"><span class="k">Iron saturation magnetization M<sub>s</sub></span><span class="v num">1.71×10⁶ A/m</span></div>
-            <div class="row"><span class="k">Relative susceptibility of iron χ (sphere: ≈3)</span><span class="v num">5000 → 3.0</span></div>
-            <div class="row"><span class="k">Rolling resistance coefficient C<sub>rr</sub></span><span class="v num">0.02</span></div>
-            <div class="row"><span class="k">Integration step dt (RK4)</span><span class="v num">1 ms</span></div>
+            <div class="row"><span class="k">كتلة الكرة الحديدية m</span><span class="v num">0.264 kg</span></div>
+            <div class="row"><span class="k">نصف قطر الكرة r<sub>b</sub></span><span class="v num">0.020 m</span></div>
+            <div class="row"><span class="k">عدد لفات كل ملف N</span><span class="v num">400 لفة</span></div>
+            <div class="row"><span class="k">نصف قطر كل ملف a</span><span class="v num">0.055 m</span></div>
+            <div class="row"><span class="k">نصف قطر الحلقة R</span><span class="v num">0.45 m</span></div>
+            <div class="row"><span class="k">ارتفاع مركز الحلقة</span><span class="v num">0.55 m</span></div>
+            <div class="row"><span class="k">الطول المحيطي للحلقة 2πR</span><span class="v num">2.827 m</span></div>
+            <div class="row"><span class="k">التباعد بين الملفات (لكل N)</span><span class="v num">360°/N</span></div>
+            <div class="row"><span class="k">بداية الكرة قبل الملف الأول</span><span class="v num">0.10 m (من السكون)</span></div>
+            <div class="row"><span class="k">تسارع الجاذبية g</span><span class="v num">9.81 m/s²</span></div>
+            <div class="row"><span class="k">نفاذية الفراغ μ₀</span><span class="v num">4π×10⁻⁷ T·m/A</span></div>
+            <div class="row"><span class="k">مغنطة إشباب الحديد M<sub>s</sub></span><span class="v num">1.71×10⁶ A/m</span></div>
+            <div class="row"><span class="k">ممانعة نسبية للحديد χ (كرة: ≈3)</span><span class="v num">5000 → 3.0</span></div>
+            <div class="row"><span class="k">معامل مقاومة التدحرج C<sub>rr</sub></span><span class="v num">0.02</span></div>
+            <div class="row"><span class="k">خطوة التكامل dt (RK4)</span><span class="v num">1 ms</span></div>
           </div>
-          <p style="margin:10px 0 0"><b style="color:var(--txt)">Why these values were chosen:</b> A 40 mm steel ball with the density of iron, 7870 kg/m³ (a typical mass for small acceleration balls); 400 turns of 1.0 mm copper wire (coil resistance ≈ 2.7 Ω allows a 30 A pulsed current); a loop radius of 0.45 m (0.9 m diameter — a reasonable lab size that clearly shows the effect of gravity on the rotation); the 2.83 m circumference fits six coils with 47 cm spacing without overlap; a starting point on the descending side before the first coil gives the ball an initial gravity boost.</p>
+          <p style="margin:10px 0 0"><b style="color:var(--txt)">أسباب اختيارها:</b> كرة فولاذية 40 mm بكثافة الحديد 7870 kg/m³ (كتلة نموذجية لكرات التسريع الصغيرة)؛ 400 لفة من سلك نحاسي 1.0 mm (مقاومة الملف ≈ 2.7 Ω تسمح بتيار نبضي 30 A)؛ نصف قطر حلقة 0.45 m (قطر 0.9 m — حجم مختبر معقول يُظهر أثر الجاذبية على الدوران بوضوح)؛ المحيط 2.83 m يتسع لستة ملفات بتباعد 47 cm بلا تداخل؛ نقطة انطلاق على الجانب الهابط قبل الملف الأول تمنح الكرة دفعة جاذبية أولية.</p>
         </div>
       </details>
     </div>
@@ -329,38 +330,38 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
 
   <!-- ================= Live Results ================= -->
   <section class="panel results-panel">
-    <div class="panel-head"><h2>Live Results</h2><span>Live physics results</span></div>
+    <div class="panel-head"><h2>Live Results</h2><span>النتائج الفيزيائية المباشرة</span></div>
     <div class="tiles">
-      <div class="tile hot"><div class="k">Instantaneous velocity v</div><div class="v num" id="rVel">0.000<span class="u">m/s</span></div></div>
-      <div class="tile"><div class="k">Instantaneous acceleration a</div><div class="v num" id="rAcc">0.00<span class="u">m/s²</span></div></div>
-      <div class="tile"><div class="k">Distance traveled</div><div class="v num" id="rDist">0.00<span class="u">m</span></div></div>
-      <div class="tile"><div class="k">Elapsed time t</div><div class="v num" id="rTime">0.00<span class="u">s</span></div></div>
-      <div class="tile copper"><div class="k">Number of full laps</div><div class="v num" id="rLaps">0<span class="u">laps</span></div></div>
-      <div class="tile copper"><div class="k">Time of first full lap</div><div class="v num" id="rTotalTime">—<span class="u">s</span></div></div>
-      <div class="tile copper"><div class="k">Final velocity</div><div class="v num" id="rFinalVel">—<span class="u">m/s</span></div></div>
-      <div class="tile hot"><div class="k">Maximum velocity v<sub>max</sub></div><div class="v num" id="rMaxVel">0.00<span class="u">m/s</span></div></div>
-      <div class="tile"><div class="k">Kinetic energy E<sub>k</sub></div><div class="v num" id="rKE">0.00<span class="u">J</span></div></div>
-      <div class="tile"><div class="k">Activated coils</div><div class="v num" id="rActivated">0 / 5</div></div>
-      <div class="tile"><div class="k">Coils ON now</div><div class="v num" id="rCoilStates">0</div></div>
-      <div class="tile"><div class="k">Ball position (s • angle from bottom)</div><div class="v num" id="rPosition">0.000<span class="u">m</span></div></div>
+      <div class="tile hot"><div class="k">السرعة اللحظية v</div><div class="v num" id="rVel">0.000<span class="u">m/s</span></div></div>
+      <div class="tile"><div class="k">التسارع اللحظي a</div><div class="v num" id="rAcc">0.00<span class="u">m/s²</span></div></div>
+      <div class="tile"><div class="k">المسافة المقطوعة</div><div class="v num" id="rDist">0.00<span class="u">m</span></div></div>
+      <div class="tile"><div class="k">الزمن المنقضي t</div><div class="v num" id="rTime">0.00<span class="u">s</span></div></div>
+      <div class="tile copper"><div class="k">عدد الدورات الكاملة</div><div class="v num" id="rLaps">0<span class="u">لفة</span></div></div>
+      <div class="tile copper"><div class="k">زمن أول دورة كاملة</div><div class="v num" id="rTotalTime">—<span class="u">s</span></div></div>
+      <div class="tile copper"><div class="k">السرعة النهائية</div><div class="v num" id="rFinalVel">—<span class="u">m/s</span></div></div>
+      <div class="tile hot"><div class="k">أقصى سرعة v<sub>max</sub></div><div class="v num" id="rMaxVel">0.00<span class="u">m/s</span></div></div>
+      <div class="tile"><div class="k">الطاقة الحركية E<sub>k</sub></div><div class="v num" id="rKE">0.00<span class="u">J</span></div></div>
+      <div class="tile"><div class="k">الملفات المفعّلة</div><div class="v num" id="rActivated">0 / 5</div></div>
+      <div class="tile"><div class="k">الملفات ON الآن</div><div class="v num" id="rCoilStates">0</div></div>
+      <div class="tile"><div class="k">موقع الكرة (s • الزاوية من القاع)</div><div class="v num" id="rPosition">0.000<span class="u">m</span></div></div>
     </div>
-    <div class="note" id="rNote">Simulation ready — press “Start simulation”.</div>
+    <div class="note" id="rNote">المحاكاة جاهزة — اضغط «بدء المحاكاة».</div>
   </section>
 
   <!-- ================= Live Graph ================= -->
   <section class="panel graph-panel">
-    <div class="panel-head"><h2>Live Graph</h2><span>Velocity vs. Time</span></div>
+    <div class="panel-head"><h2>Live Graph</h2><span>السرعة مقابل الزمن — Velocity vs. Time</span></div>
     <div class="graph-wrap"><canvas id="graphCanvas"></canvas></div>
     <div class="graph-legend">
-      <span><span class="dot" style="background:#3ddc97"></span>Velocity v(t)</span>
-      <span><span class="dot" style="background:#e8913d"></span>Coil on/off moments</span>
-      <span><span class="dot" style="background:#fff"></span>Current state</span>
+      <span><span class="dot" style="background:#3ddc97"></span>السرعة v(t)</span>
+      <span><span class="dot" style="background:#e8913d"></span>لحظات تشغيل/إيقاف الملفات</span>
+      <span><span class="dot" style="background:#fff"></span>الحالة الحالية</span>
     </div>
   </section>
 
   <!-- ================= Coil Status ================= -->
   <section class="panel coils-panel">
-    <div class="panel-head"><h2>Coil Status</h2><span>Status of each coil and its switching times (in seconds — adjustable)</span></div>
+    <div class="panel-head"><h2>Coil Status</h2><span>حالة كل ملف وتوقيت تشغيله (بالثواني — قابلة للتعديل)</span></div>
     <div class="coils-list" id="coilsList"></div>
   </section>
 
@@ -368,45 +369,45 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
   <section class="panel model-panel">
     <div class="model-body">
       <details class="info" open>
-        <summary>Physics equations used</summary>
+        <summary>المعادلات الفيزيائية المستخدمة</summary>
         <div class="inner">
-          <p>Field of a circular copper loop (exact Biot–Savart solution via the elliptic integrals K, E) at axial distance z and lateral distance ρ:</p>
+          <p>مجال حلقة نحاسية دائرياً (حل دقيق بـ Biot–Savart عبر التكاملات الإهليلجية K, E) عند بعد محوري z وجانبي ρ:</p>
           <div class="eq">B<sub>z</sub> = (μ₀NI/2πR)·[K + ((a²−ρ²−z²)/((a−ρ)²+z²))·E]&nbsp;&nbsp;;&nbsp;&nbsp;B<sub>ρ</sub> = (μ₀NI/2πR)·(z/ρ)[−K + ((a²+ρ²+z²)/((a−ρ)²+z²))·E]</div>
           <div class="eq">R = √((a+ρ)²+z²)&nbsp;&nbsp;,&nbsp;&nbsp;k² = 4aρ/((a+ρ)²+z²)</div>
-          <p>Magnetization of the iron ball (a soft magnetizable material, no hysteresis, with saturation) where H = |B⃗|/μ₀:</p>
+          <p>تمغنط الكرة الحديدية (مادة ناعمة قابلة للتمغنط، بلا تخلخس، مع الإشبع) حيث H = |B⃗|/μ₀:</p>
           <div class="eq">M(H) = M<sub>s</sub>·tanh(χ<sub>eff</sub>·H / M<sub>s</sub>)&nbsp;&nbsp;,&nbsp;&nbsp;χ<sub>eff</sub> = χ/(1+χ/3) ≈ 3</div>
-          <p>Magnetic force on the ball (from the potential energy U = −μ₀V∫M dH, with the derivative computed numerically in all three directions):</p>
-          <div class="eq">F⃗ = V·M(H)·∇|B⃗|&nbsp;&nbsp;,&nbsp;&nbsp;F<sub>s</sub> = F⃗·T̂ (tangential component along the path tangent)</div>
-          <p>Dynamics on the circular loop (gravity projected onto the tangent, and rolling without slipping increases the effective mass by a factor of 1+2/5):</p>
+          <p>القوة المغناطيسية على الكرة (من طاقة الوضع U = −μ₀V∫M dH، تُحسب المشتقة عددياً في الاتجاهات الثلاثة):</p>
+          <div class="eq">F⃗ = V·M(H)·∇|B⃗|&nbsp;&nbsp;,&nbsp;&nbsp;F<sub>s</sub> = F⃗·T̂ (المركبة المماسية عبر مماس المسار)</div>
+          <p>الديناميكا على الحلقة الدائرية (الجاذبية مُسقطَة على المماس، والتدحرج دون انزلاق يضاعف الكتلة الفعالة بعامل 1+2/5):</p>
           <div class="eq">a = [F<sub>s</sub> − m·g·(T̂·ĵ) − C<sub>rr</sub>·N·sgn(v)] / (1.4·m)</div>
-          <p>Normal force from a signed radial balance, valid over the entire loop (r̂<sub>in</sub> is the unit vector from the ball toward the center — at the top gravity pushes toward the center and the ball needs a minimum speed √(gR) to stay in contact; at the bottom it pushes away from the center):</p>
+          <p>القوة العمودية بتوازن شعاعي مُوقَّع صالح فوق الحلقة كلها (r̂<sub>in</sub> الوحدة من الكرة نحو المركز — عند القمة تدفع الجاذبية نحو المركز وتحتاج الكرة سرعة دنيا √(gR) للالتصاق، وعند القاع تدفع بعيدًا عنه):</p>
           <div class="eq">N = | m·v²·κ − (m·g⃗ − F⃗)·r̂<sub>in</sub> | + |F<sub>z</sub>|&nbsp;&nbsp;,&nbsp;&nbsp;κ = 1/R</div>
-          <p>Lap counting: a full lap is counted when the ball returns to its starting point; the net displacement adv = ∫v dt is divided by the circumference 2πR, and the time of the first lap is the moment when adv = 2πR is first reached.</p>
-          <p>Integration: 4th-order Runge–Kutta with a fixed time step of 1 ms, and the ball position s(t) wraps around with s mod 2πR to determine its 3D coordinates on the loop.</p>
+          <p>عد الدورات: تُحسب اللفة الكاملة عند عودة الكرة إلى نقطة انطلاقها؛ صافي الإزاحة adv = ∫v dt يُقسم على المحيط 2πR، وزمن أول دورة هو اللحظة التي يبلغ فيها adv = 2πR لأول مرة.</p>
+          <p>التكامل: Runge–Kutta رتبة 4 بخطوة زمنية ثابتة 1 ms، وموقع الكرة s(t) يلتف بـ s mod 2πR لتحديد إحداثياتها ثلاثية الأبعاد على الحلقة.</p>
         </div>
       </details>
       <details class="info">
-        <summary>Physical assumptions and model limits</summary>
+        <summary>الافتراضات الفيزيائية وحدود النموذج</summary>
         <div class="inner">
           <ul>
-            <li><b>The iron is never permanently magnetic:</b> the ball is a soft iron ball that is magnetized instantly in the presence of the field and loses its magnetization when the field is absent; the magnetization curve is a single-valued tanh (no hysteresis).</li>
-            <li><b>Point dipole:</b> the ball’s magnetization is uniform (ball radius 20 mm ≪ coil radius 55 mm), and the force is computed from the gradient of |B| around its center.</li>
-            <li><b>Exact coil field:</b> the exact elliptic solution for a single loop is valid at all positions (no axial approximation), and the fields of the coils add as vectors.</li>
-            <li><b>Rigid constraint (closed track):</b> the ball is confined in the loop’s track from both the inner and outer sides; the normal force is signed (the absolute value is a radial balance), so the ball does not fall at the top even if it is slow, and the perpendicular component becomes a force N that enters the rolling resistance and does no work.</li>
-            <li><b>Closed loop and rotation:</b> the path has no end — the ball goes around in successive laps; the net work done by gravity over one lap is zero, so continued rotation requires the coil pushes to compensate for friction losses.</li>
-            <li><b>Sensor mode:</b> by default each coil operates with simulated position sensors: it turns on when the ball is 0.10 m before its center and turns off 0.008 m after the ball passes, on every lap — as in real coilguns. Turning the sensor off hands control to the fixed manual time windows.</li>
-            <li><b>Rolling:</b> rolling without slipping for a solid ball I = (2/5)mr², with a constant rolling resistance C<sub>rr</sub> = 0.02.</li>
-            <li><b>Ideal current:</b> the current is square-shaped within each coil’s window (an ideal current source); self-inductance and eddy currents in the ball are not computed (in reality they would reduce some of the acceleration).</li>
-            <li><b>Neglected resistances:</b> air resistance (speeds < 10 m/s) and the Earth’s field (~50 μT ≪ ~mT).</li>
-            <li><b>No back-reaction:</b> the ball’s field acting on the coils or on the ball’s own magnetization is neglected.</li>
+            <li><b>الحديد غير مغناطيسي دائمًا:</b> الكرة كرة حديد ناعمة تُمغنط لحظياً بوجود المجال وتفقد تمغنطها عند غيابه؛ منحنى التمغنط tanh واحد القيمة (بلا تخلخس Hysteresis).</li>
+            <li><b>ثنائي قطب نقطي:</b> تمغنط الكرة متجانس (نصف قطر الكرة 20 mm ≪ نصف قطر الملف 55 mm)، وتُحسب القوة من تدرج |B| حول مركزها.</li>
+            <li><b>مجال الملف دقيق:</b> الحل الإهليلجي الدقيق لحلقة واحدة صالح في كل المواضع (لا تقريب محوري)، ومجال الملفات يجمع جمعاً اتجاهياً.</li>
+            <li><b>القيد الصلب (مجرى مغلق):</b> الكرة محصورة في مجرى الحلقة من الجهتين الداخلية والخارجية؛ القوة العمودية موقَّعة (القيمة المطلقة توازن شعاعي) فلا تسقط الكرة عند القمة حتى لو كانت بطيئة، والمركبة العمودية تتحول إلى قوة N تدخل في مقاومة التدحرج بلا عمل.</li>
+            <li><b>الحلقة المغلقة والدوران:</b> لا نهاية للمسار — الكرة تدور لفات متتالية؛ الجاذبية صافي شغلها على اللفة الواحدة صفر، فاستمرار الدوران يتطلب أن تعوّض دفعات الملفات فقد الاحتكاك.</li>
+            <li><b>وضع الحساس:</b> افتراضيًا يعمل كل ملف بمحاكاة حساسات موضعية: تشغيل عند اقتراب الكرة 0.10 m قبل مركزه وقطع بعد مرورها بـ 0.008 m، في كل لفة — كما في مدافع الملفات الحقيقية. إيقاف الحساس ينقل التحكم إلى النوافذ الزمنية اليدوية الثابتة.</li>
+            <li><b>التدحرج:</b> تدحرج بلا انزلاق لكرة مصمتة I = (2/5)mr²، ومقاومة تدحرج ثابتة C<sub>rr</sub> = 0.02.</li>
+            <li><b>تيار مثالي:</b> التيار مربّع الشكل داخل نافذة كل ملف (مزود تيار مثالي)؛ لا يُحسب الحث الذاتي ولا تيار الدوامات الإدي في الكرة (يُعطّلان بعض التسريع واقعياً).</li>
+            <li><b>مقاومات مهملة:</b> مقاومة الهواء (سرعات < 10 m/s) ومجال الأرض (~50 μT ≪ ~mT).</li>
+            <li><b>لا تفاعل عكسي:</b> يُهمل مجال الكرة المؤثر على الملفات أو على تمغنط الكرة نفسه.</li>
           </ul>
           <details class="info warn-box">
-            <summary>Key note: why is timing crucial?</summary>
+            <summary>ملاحظة جوهرية: لماذا التوقيت حاسم؟</summary>
             <div class="inner">
-              <p>If the coil stays energized before and after the ball passes, the force derives from a single potential (F⃗ ∝ ∇|B⃗|): the ball gains energy on approach and returns almost all of it on the way out, so the net is ≈ zero. Real acceleration happens only when <b>the current is cut near the coil center or right after it</b> — as in real coilguns. In sensor mode this is done automatically on every lap. In manual mode, try it yourself: late windows or no cut-off at all → the ball oscillates around the bottom and never completes a lap; well-tuned windows → continuous rotation with accelerating laps.</p>
+              <p>إذا بقي الملف موصلاً قبل مرور الكرة وبعدها، فالقوة مشتقة من كمون واحد (F⃗ ∝ ∇|B⃗|): فتكتسب الكرة طاقة أثناء الاقتراب وترجعها كلها تقريباً أثناء الابتعاد، والصافي ≈ صفر. التسريع الحقيقي يحدث فقط عند <b>قطع التيار قرب مركز الملف أو بعده مباشرة</b> — كما في مدافع الملفات الحقيقية (Coilgun). في وضع الحساس يُنفَّذ ذلك تلقائيًا في كل لفة. في الوضع اليدوي جرّب بنفسك: نوافذ متأخرة أو بلا قطع إطلاقاً → الكرة تتأرجح حول القاع ولا تكمل لفة؛ نوافذ مضبوطة → دوران مستمر تتسارع لفاته.</p>
             </div>
           </details>
-          <p style="margin-top:10px"><b style="color:var(--txt)">Model limits:</b> this is a model physics simulation with realistic values, not a full experimental simulation: coil heating, real current pulses, and the effect of saturation on neighboring coil positions are not computed.</p>
+          <p style="margin-top:10px"><b style="color:var(--txt)">حدود النموذج:</b> هذه محاكاة فيزيائية نموذجية بقيم واقعية، وليست محاكاة تجريبية كاملة: لا تُحسب حرارة الملفات ولا نبضات التيار الحقيقية ولا تأثير التشبع على مواقع الملفات المجاورة.</p>
         </div>
       </details>
     </div>
@@ -1968,7 +1969,7 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
     try {
       renderer = new THREE.WebGLRenderer({ canvas: el.canvas3d, antialias: true });
     } catch (e) {
-      viewWrap.innerHTML = '<div style="padding:30px;color:#ff7b72">WebGL could not be started in this browser — the 3D view is unavailable, but the results panels and the graph still work.</div>';
+      viewWrap.innerHTML = '<div style="padding:30px;color:#ff7b72">تعذّر تشغيل WebGL في هذا المتصفح — واجهة ثلاثية الأبعاد غير متاحة، لكن لوحات النتائج والرسم البياني تعمل.</div>';
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -2180,8 +2181,8 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
       row.className = 'coil-row' + (sensorMode ? ' dimmed' : '');
       row.innerHTML =
         '<div class="coil-name">C' + (i + 1) + '<small class="num">s = ' + co.s.toFixed(3) + ' m • ' + ang + '°</small></div>' +
-        '<label>On t<sub>on</sub><input type="number" class="t-in" step="0.001" min="0" value=""' + (sensorMode ? ' disabled' : '') + '></label>' +
-        '<label>Off t<sub>off</sub><input type="number" class="t-out" step="0.001" min="0" value=""' + (sensorMode ? ' disabled' : '') + '></label>' +
+        '<label>تشغيل t<sub>on</sub><input type="number" class="t-in" step="0.001" min="0" value=""' + (sensorMode ? ' disabled' : '') + '></label>' +
+        '<label>إيقاف t<sub>off</sub><input type="number" class="t-out" step="0.001" min="0" value=""' + (sensorMode ? ' disabled' : '') + '></label>' +
         '<span class="badge">OFF</span>' +
         '<div class="coil-bar"><i></i></div>';
       el.coilsList.appendChild(row);
@@ -2380,7 +2381,7 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
     setTile(el.rAcc, fmt(run.a, 2), 'm/s²');
     setTile(el.rDist, fmt(run.odo, 2), 'm');
     setTile(el.rTime, fmt(run.t, 2), 's');
-    setTile(el.rLaps, run.laps, 'laps');
+    setTile(el.rLaps, run.laps, 'لفة');
     setTile(el.rTotalTime, run.firstLapTime !== null ? fmt(run.firstLapTime, 2) : '—', 's');
     setTile(el.rFinalVel, state === 'ended' ? fmt(run.vFinal, 2) : '—', 'm/s');
     setTile(el.rMaxVel, fmt(run.vMax, 2), 'm/s');
@@ -2396,38 +2397,38 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
       note.textContent = stickyNote.text;
       note.className = stickyNote.cls;
     } else if (state === 'ready') {
-      note.textContent = 'Simulation ready — the ball starts from rest before the first coil (at the bottom). A negative velocity sign means it is moving backward.';
+      note.textContent = 'المحاكاة جاهزة — الكرة تبدأ من السكون قبل الملف الأول (عند القاع). الإشارة السالبة للسرعة تعني تراجعها للخلف.';
       note.className = 'note';
     } else if (state === 'running') {
       note.textContent = sensorMode
-        ? 'The simulation is running in sensor mode — each coil turns on as the ball approaches it and turns off after it passes, on every lap.'
-        : 'The simulation is running with fixed manual timing — positive velocity values mean counter-clockwise rotation.';
+        ? 'المحاكاة تعمل بوضع الحساس — كل ملف يعمل عند اقتراب الكرة إليه ويُقطع بعد مرورها، في كل لفة.'
+        : 'المحاكاة تعمل بالتوقيت اليدوي الثابت — القيم الموجبة للسرعة تعني الدوران عكس عقارب الساعة.';
       note.className = 'note';
     } else if (state === 'paused') {
-      note.textContent = 'Paused — press “Resume” to continue the calculation from the same moment.';
+      note.textContent = 'إيقاف مؤقت — اضغط «استكمال» لمتابعة الحساب من نفس اللحظة.';
       note.className = 'note';
     } else if (run.reason === 'timeout' && run.laps >= 3) {
-      note.textContent = 'Continuous rotation ✓ — the ball completed ' + run.laps + ' full laps within ' + fmt(run.t, 0) +
-        ' s (last instantaneous velocity ' + fmt(run.vFinal, 2) + ' m/s, first lap time ' + fmt(run.firstLapTime, 2) + ' s).';
+      note.textContent = 'دوران مستمر ✓ — أكملت الكرة ' + run.laps + ' لفة كاملة خلال ' + fmt(run.t, 0) +
+        ' s (السرعة اللحظية الأخيرة ' + fmt(run.vFinal, 2) + ' m/s، زمن أول دورة ' + fmt(run.firstLapTime, 2) + ' s).';
       note.className = 'note ok';
     } else if (run.reason === 'timeout' && run.laps >= 1) {
-      note.textContent = 'Weak rotation — the ball completed only ' + run.laps + ' laps and then its performance declined (fragile energy balance: raise the current or improve the timing).';
+      note.textContent = 'دوران ضعيف — أكملت الكرة ' + run.laps + ' لفة فقط ثم تراجع أداؤها (توازن طاقة هش: ارفع التيار أو حسّن التوقيت).';
       note.className = 'note warn';
     } else {
       var why = {
-        stalled: 'The ball stopped completely at ' + fmt(sw, 3) + ' m (' + ang + '°) from the bottom — the energy gained does not compensate for friction losses.',
-        timeout: 'The maximum time (30 s) elapsed and the ball did not complete any lap — it oscillates around the bottom of the loop without enough energy to escape the gravity well.'
-      }[run.reason] || 'No lap was completed.';
-      note.textContent = 'Lap not completed: ' + why;
+        stalled: 'توقفت الكرة تماماً عند ' + fmt(sw, 3) + ' m (' + ang + '°) من القاع — الطاقة المكتسبة لا تعوّض فقد الاحتكاك.',
+        timeout: 'انقضى أقصى زمن (30 s) ولم تكمل الكرة أي دورة — تتأرجح حول قاع الحلقة بلا طاقة كافية للهروب من بئر الجاذبية.'
+      }[run.reason] || 'لم تكتمل أي دورة.';
+      note.textContent = 'لم تكمل الدورة: ' + why;
       note.className = 'note warn';
     }
 
-    if (state === 'ready') setChip('Ready', 'ready');
-    else if (state === 'running') setChip('Running', 'running');
-    else if (state === 'paused') setChip('Paused', 'paused');
-    else if (run.reason === 'timeout' && run.laps >= 3) setChip('Continuous rotation ✓', 'done');
-    else if (run.reason === 'timeout' && run.laps >= 1) setChip('Weak rotation', 'failed');
-    else setChip('Lap not completed', 'failed');
+    if (state === 'ready') setChip('جاهزة', 'ready');
+    else if (state === 'running') setChip('تعمل الآن', 'running');
+    else if (state === 'paused') setChip('متوقفة مؤقتاً', 'paused');
+    else if (run.reason === 'timeout' && run.laps >= 3) setChip('دوران مستمر ✓', 'done');
+    else if (run.reason === 'timeout' && run.laps >= 1) setChip('دوران ضعيف', 'failed');
+    else setChip('لم تكمل دورة', 'failed');
   }
 
   function updateButtons() {
@@ -2498,7 +2499,7 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
     ctx.fillStyle = '#93a5bd'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.fillText('v (m/s)', L + 4, T0 - 2);
     ctx.textAlign = 'right';
-    ctx.fillText('Time t (s) →', w - Rp - 2, h - B - 14);
+    ctx.fillText('الزمن t (s) ←', w - Rp - 2, h - B - 14);
 
     // coil event markers
     var nMarks = Math.min(events.length, 60);
@@ -2548,8 +2549,8 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
   }
   function updateBFieldNote() {
     var Bc = C.mu0 * C.turns * params.I / (2 * C.coilRadius);
-    el.bFieldNote.innerHTML = 'B₀ at the coil center ≈ <b class="num">' + Bc.toFixed(3) + ' T</b>' +
-      ' (resistance ≈ 2.7 Ω → pulsed power ≈ ' + (params.I * params.I * 2.7).toFixed(0) + ' W while on).';
+    el.bFieldNote.innerHTML = 'B₀ عند مركز الملف ≈ <b class="num">' + Bc.toFixed(3) + ' T</b>' +
+      ' (المقاومة ≈ 2.7 Ω → قدرة نبضية ≈ ' + (params.I * params.I * 2.7).toFixed(0) + ' W أثناء التشغيل).';
   }
 
   el.btnStart.addEventListener('click', function () {
@@ -2574,8 +2575,8 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
     buildCoils(n, true);
     applyTimings(P.autoTiming(n, params.I).timings);
     doReset(); // deactivates windows again when sensor mode is ON
-    setStickyNote('Coils redistributed (' + n + ' coils) evenly around the loop with an angular spacing of ' +
-      (360 / n).toFixed(0) + '° per coil' + (sensorMode ? ' — sensor mode controls switching automatically.' : ' and manual timing was generated for the first lap.'));
+    setStickyNote('أُعيد توزيع الملفات (' + n + ' ملفات) بالتساوي حول الحلقة بتباعد زاوي ' +
+      (360 / n).toFixed(0) + '° لكل ملف' + (sensorMode ? ' — وضع الحساس يتحكم بالتشغيل تلقائياً.' : ' ووُلّد توقيت يدوي لأول لفة.'));
   });
   el.rngCurrent.addEventListener('input', function () {
     params.I = parseFloat(el.rngCurrent.value);
@@ -2585,7 +2586,7 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
   el.btnAutoTime.addEventListener('click', function () {
     applyTimings(P.autoTiming(params.nCoils, params.I).timings);
     doReset();
-    setStickyNote('Manual timing windows were generated from a real computed trajectory (first successful lap): on 0.10 m before the coil center and off 0.008 m after it. Run again in manual mode to test them.', 'note ok');
+    setStickyNote('وُلّدت نوافذ التوقيت اليدوي من مسار حقيقي محسوب (أول لفة ناجحة): تشغيل قبل مركز الملف بـ 0.10 m وقطع بعده بـ 0.008 m. أعد التشغيل بوضع يدوي لاختبارها.', 'note ok');
     updatePanels();
   });
   el.chkSensor.addEventListener('change', function () {
@@ -2604,8 +2605,8 @@ details.info .inner{padding:2px 12px 12px;font-size:.84em;color:var(--muted)}
       // entering manual mode: make sure every coil has a usable window
       var anyEmpty = coils.some(function (co) { return co.tOn > 1e8; });
       if (anyEmpty) applyTimings(P.autoTiming(params.nCoils, params.I).timings);
-      setStickyNote('Manual mode: the fixed time windows below control coil switching' +
-        (anyEmpty ? ' (generated automatically for the first lap — edit them as you like)' : '') + ' — try the effect of timing on the rotation.');
+      setStickyNote('وضع يدوي: النوافذ الزمنية الثابتة أدناه تحكم تشغيل الملفات' +
+        (anyEmpty ? ' (وُلّدت تلقائياً لأول لفة — عدّلها كما تشاء)' : '') + ' — جرّب أثر التوقيت على الدوران.');
     }
   });
   el.chkField.addEventListener('change', function () {
